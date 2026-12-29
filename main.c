@@ -2,11 +2,15 @@
 
 int dosyaOku(int sicil[], char ad[][30], char soyad[][30], int satis[]) {
     int personelSayisi = 0;
-    FILE *dosya = fopen("yillik.dat", "r");//'yillik.dat' acilacak dosyanin adi &'r' dosyayi okuma modunda acar
+    FILE *dosya = fopen("yillik.dat", "r");
     if (dosya == NULL) {
         printf("dosya bulunamadi veya acilamadi");
         return -1; // '-1' hata olursa hatayi main fonksiyonuna gonderiyor
     }
+    //- FILE *dosya -> Açılmış dosyayla işlem yapmamızı sağlayan dosya pointer'ı.
+    // fopen() -> Dosyayı açar
+   // "yillik.dat" -> Dosyanın adı
+    // "r" -> Okuma modu (read)
 
     while (personelSayisi<50 && fscanf(dosya, "%d %29s %29s %d",
             &sicil[personelSayisi], ad[personelSayisi], soyad[personelSayisi], &satis[personelSayisi]) == 4) {
